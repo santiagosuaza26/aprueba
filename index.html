@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Street World</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+
+    <!-- Estilos -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- ================= HEADER ================= -->
+    <header>
+        <div class="logo">
+        <img src="img/nn.png" alt="Street World Logo">
+        </div>
+
+        <nav class="main-nav">
+        <ul class="center-links">
+            <li><a href="#" class="active">Home</a></li>
+            <li><a href="#productos">Shop</a></li>
+            <li><a href="#">Flavors</a></li>
+            <li><a href="#">About Us</a></li>
+        </ul>
+
+            <div class="nav-icons">
+                <a href="login.html" title="Iniciar sesión" class="icon-link">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.121 17.804A9.969 9.969 0 0112 15c2.21 0 4.247.72 5.879 1.93M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                    </svg>
+                </a>
+
+                <a href="login.html" title="Registrarse" class="icon-link">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                    </svg>
+                </a>
+
+                <button id="cartBtn" title="Carrito" class="icon-link">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2 9h14l-2-9M10 21h4" />
+                    </svg>
+                </button>
+                <span id="cart-count">0</span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ================= HERO ================= -->
+    <section class="hero">
+        <div class="hero-text">
+        <h1>EL SABOR QUE<br>DEFINE LA CALLE</h1>
+        <a href="#productos" class="btn">Explorar ahora</a>
+        </div>
+    </section>
+
+    <!-- ================= PRODUCTS ================= -->
+    <section class="arrivals" id="productos">
+        <h2>New Arrivals</h2>
+        <div class="products">
+        <div class="card">
+            <span class="tag">NEW</span>
+            <img src="prod1.png" alt="Ment Muinrs">
+            <h3>Ment Muinrs</h3>
+            <p>Texto de producto</p>
+            <span class="price">$10.00</span>
+            <button onclick="agregarAlCarrito('Ment Muinrs', 10)">Añadir al carrito</button>
+        </div>
+
+        <div class="card">
+            <span class="tag">NEW</span>
+            <img src="prod2.png" alt="Mrbst Nocdgr">
+            <h3>Mrbst Nocdgr</h3>
+            <p>Texto de producto</p>
+            <span class="price">$18.90</span>
+            <button onclick="agregarAlCarrito('Mrbst Nocdgr', 18.9)">Añadir al carrito</button>
+        </div>
+
+        <div class="card">
+            <span class="tag">NEW</span>
+            <img src="prod3.png" alt="Henkt Curpiltor">
+            <h3>Henkt Curpiltor</h3>
+            <p>Texto de producto</p>
+            <span class="price">$18.90</span>
+            <button onclick="agregarAlCarrito('Henkt Curpiltor', 18.9)">Añadir al carrito</button>
+        </div>
+        </div>
+    </section>
+
+    <!-- ================= CARRITO LATERAL ================= -->
+    <div id="cartSidebar" class="cart-sidebar">
+        <div class="cart-header">
+        <h2>Tu Carrito</h2>
+        <button id="closeCart">❌</button>
+        </div>
+        <ul id="lista-carrito"></ul>
+        <p>Total: <span id="total">$0</span></p>
+        <button onclick="vaciarCarrito()">Vaciar carrito</button>
+    </div>
+
+    <!-- ================= FOOTER ================= -->
+    <footer>
+    <div class="footer-container">
+        
+        <!-- Logo + Descripción -->
+        <div class="footer-col">
+        <img src="img/nn.png" alt="Street World Logo" class="footer-logo">
+        <p>El sabor que define la calle.<br>Tu tienda #1 de vapers y líquidos premium.</p>
+        </div>
+
+        <!-- Enlaces rápidos -->
+        <div class="footer-col">
+        <h3>Enlaces</h3>
+        <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#productos">Shop</a></li>
+            <li><a href="#">Flavors</a></li>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#auth">Mi cuenta</a></li>
+        </ul>
+        </div>
+
+        <!-- Contacto -->
+        <div class="footer-col">
+        <h3>Contacto</h3>
+        <p>Email: soporte@streetworld.com</p>
+        <p>Tel: +57 321 456 7890</p>
+        <p>Horario: Lun - Sab / 9am - 8pm</p>
+        </div>
+
+        <!-- Suscripción -->
+        <div class="footer-col">
+        <h3>Suscríbete</h3>
+        <form>
+            <input type="email" placeholder="Tu correo electrónico">
+            <button type="submit">Enviar</button>
+        </form>
+        <div class="socials">
+            <a href="#"><img src="icon-fb.png" alt="Facebook"></a>
+            <a href="#"><img src="icon-ig.png" alt="Instagram"></a>
+            <a href="#"><img src="icon-tw.png" alt="Twitter"></a>
+            <a href="#"><img src="icon-yt.png" alt="YouTube"></a>
+        </div>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2025 Street World - Todos los derechos reservados | Política de Privacidad</p>
+    </div>
+    </footer>
+
+
+    <!-- Script -->
+    <script src="script.js"></script>
+</body>
+    <!-- ================= VALIDACIÓN DE EDAD ================= -->
+    <div id="ageModal" class="age-modal">
+    <div class="age-content">
+        <h2>Confirmación de edad</h2>
+        <p>Debes tener más de 18 años para ingresar a Street World.</p>
+        <button onclick="enterSite()">Soy mayor de 18</button>
+        <button onclick="denySite()">Soy menor de 18</button>
+    </div>
+    </div>
+</html>
